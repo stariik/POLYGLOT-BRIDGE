@@ -1,0 +1,13 @@
+# build outputs
+target/
+out/
+bin/
+obj/
+bridge-out/
+
+# editor / OS noise
+.vs/
+.idea/
+*.user
+Thumbs.db
+.DS_Store

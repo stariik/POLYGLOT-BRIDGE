@@ -1,0 +1,8 @@
+[package]
+name = "bridge"
+version = "0.1.0"
+edition = "2021"
+description = "POLYGLOT BRIDGE protocol - native Rust implementation, zero dependencies"
+
+[dependencies]
+# none, on purpose: the wire format, discovery, and RPC runtime are hand-built

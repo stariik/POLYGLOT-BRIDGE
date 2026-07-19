@@ -1,0 +1,10 @@
+# golden vectors are byte-exact — never convert
+spec/vectors/*.bin binary
+docs/*.png binary
+
+# bash + the conformance baseline must check out LF everywhere
+*.sh text eol=lf
+spec/vectors/expected.txt text eol=lf
+
+# everything else: platform default
+* text=auto

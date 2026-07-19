@@ -1,0 +1,92 @@
+<Window x:Class="Frontend.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Frontend"
+        Title="POLYGLOT BRIDGE" Width="1280" Height="760"
+        Background="{StaticResource Ground}" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ============================ control panel ============================ -->
+        <Border Grid.Column="0" Background="{StaticResource Panel}"
+                BorderBrush="{StaticResource PanelEdge}" BorderThickness="0,0,1,0" Padding="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="2*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="POLYGLOT BRIDGE" FontSize="19" FontWeight="Bold"
+                               Foreground="{StaticResource Amber}"/>
+                    <TextBlock Text="C# window · Java scheduler · Rust muscle"
+                               FontSize="11" Foreground="{StaticResource InkDim}" Margin="0,2,0,14"/>
+                </StackPanel>
+
+                <Grid Grid.Row="1" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="PickFolderBtn" Content="Open image folder…" Click="PickFolder_Click"
+                            HorizontalAlignment="Stretch"/>
+                    <ComboBox x:Name="EffectBox" Grid.Column="1" Margin="8,0,0,0" Width="120"
+                              VerticalContentAlignment="Center" SelectedIndex="0">
+                        <ComboBoxItem Content="Blur"/>
+                        <ComboBoxItem Content="Edge detect"/>
+                        <ComboBoxItem Content="Pixel sort"/>
+                        <ComboBoxItem Content="Halftone"/>
+                    </ComboBox>
+                </Grid>
+
+                <ListBox x:Name="ImageList" Grid.Row="2" SelectionChanged="ImageList_SelectionChanged"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Margin="2">
+                                <Image Source="{Binding Thumb}" Width="44" Height="44" Stretch="UniformToFill"/>
+                                <StackPanel Margin="8,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontSize="12"/>
+                                    <TextBlock Text="{Binding Status}" FontSize="10"
+                                               Foreground="{StaticResource AmberDim}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <StackPanel Grid.Row="3" Margin="0,10,0,10">
+                    <Button x:Name="ProcessBtn" Content="Process folder through the mesh"
+                            Click="Process_Click" IsEnabled="False" HorizontalAlignment="Stretch"/>
+                    <ProgressBar x:Name="JobProgress" Margin="0,8,0,0"/>
+                    <TextBlock x:Name="StatusText" Text="joining mesh…" FontSize="11"
+                               Foreground="{StaticResource InkDim}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <Border Grid.Row="4" Background="#141210" BorderBrush="{StaticResource PanelEdge}"
+                        BorderThickness="1" CornerRadius="4">
+                    <Grid>
+                        <Image x:Name="Preview" Stretch="Uniform" Margin="4"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <TextBlock x:Name="PreviewHint" Text="result preview"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Foreground="{StaticResource InkDim}" FontSize="11"/>
+                    </Grid>
+                </Border>
+
+                <TextBlock Grid.Row="5" x:Name="PreviewCaption" FontSize="10"
+                           Foreground="{StaticResource InkDim}" Margin="0,6,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- ============================ the money shot ============================ -->
+        <local:TopologyView Grid.Column="1" x:Name="Topology"/>
+    </Grid>
+</Window>

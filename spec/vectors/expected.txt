@@ -1,0 +1,23 @@
+01_hello_frontend.bin: type=HELLO corr=0 node_id=00112233445566778899aabbccddeeff kind=1 name="wpf-frontend" port=0
+02_hello_worker_utf8.bin: type=HELLO corr=0 node_id=fedcba98765432100123456789abcdef kind=3 name="w\xc3\xb6rker-\xce\xb1" port=47811
+03_heartbeat_idle.bin: type=HEARTBEAT corr=0 load=0 inflight=0 done=0
+04_heartbeat_busy.bin: type=HEARTBEAT corr=0 load=1000 inflight=16 done=123456789
+05_announce_scheduler.bin: type=ANNOUNCE corr=0 node_id=00112233445566778899aabbccddeeff kind=2 name="sched-1" port=47701 services=[job.submit,mesh.topology]
+06_announce_no_services.bin: type=ANNOUNCE corr=0 node_id=fedcba98765432100123456789abcdef kind=1 name="watcher" port=0 services=[]
+07_request_empty_payload.bin: type=REQUEST corr=1 service="mesh.topology" payload=
+08_request_img.bin: type=REQUEST corr=16045690984503098046 service="img.process" payload=00ff102030407f80
+09_response.bin: type=RESPONSE corr=1 payload=cafe0001
+10_response_empty_maxcorr.bin: type=RESPONSE corr=18446744073709551615 payload=
+11_error_no_service.bin: type=ERROR corr=7 code=1 message="no such service: img.process"
+12_error_utf8.bin: type=ERROR corr=42 code=3 message="\xcf\x80 \xe2\x89\x88 3.14159"
+13_announce_many_services.bin: type=ANNOUNCE corr=0 node_id=fedcba98765432100123456789abcdef kind=3 name="mega-worker" port=50000 services=[svc.0,svc.1,svc.2,svc.3,svc.4]
+90_bad_magic.bin: REJECTED
+91_bad_version.bin: REJECTED
+92_nonzero_flags.bin: REJECTED
+93_unknown_type.bin: REJECTED
+94_truncated_payload.bin: REJECTED
+95_oversize_len.bin: REJECTED
+96_trailing_garbage.bin: REJECTED
+97_inner_overrun.bin: REJECTED
+98_inner_underrun.bin: REJECTED
+99_request_corr_zero.bin: REJECTED
